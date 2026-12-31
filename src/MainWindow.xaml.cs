@@ -122,7 +122,7 @@ public partial class MainWindow : Window {
       Status.Text = t[key] + (state == LinkState.Lan ? $" ({peers.Count})" : ""); Sub.Text = t.GetValueOrDefault(key + "Sub", "");
       Ip.Content = ip ?? "--"; Ip.Tag = ip;
       Adapter.Text = n == null ? "" : up ? $"{n.Description}  ·  {n.Speed / 1000000} Mbps" : n.Description;
-      RelayMsg.Text = relay != null ? $"Relay: {relay.Pilots} ✈  {relay.Packets}" : "";
+      RelayInfo.Text = relay != null ? $"Relay: {relay.Pilots} ✈  {relay.Packets}" : "";
       var tip = $"FlashLAN {ip}"; tray.Text = tip;
     } catch (Exception e) { Error(e); } finally { busy = false; }
   }
