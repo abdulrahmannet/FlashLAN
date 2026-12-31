@@ -7,6 +7,10 @@ public static class Core {
     !plugged ? LinkState.Off : forced ? LinkState.Lan :
     ip != null && !ip.StartsWith("169.254.") && gateway ? LinkState.Router :
     seconds < timeout ? LinkState.Checking : LinkState.Lan;
+  public static string DefaultCallsign(string host) {
+    var s = Regex.Replace(host ?? "", "[^A-Za-z0-9]", "").ToUpperInvariant();
+    return s.Length == 0 ? "PILOT01" : s[..Math.Min(7, s.Length)];
+  }
   // Unassigned devices are ordered by MAC, and each takes its own free host number.
   public static int Elect(string myMac, IEnumerable<string> waiting, ISet<int> taken) {
     int rank = waiting.Append(myMac).Distinct().OrderBy(m => m, StringComparer.Ordinal).ToList().IndexOf(myMac);

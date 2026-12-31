@@ -1,4 +1,4 @@
-# FlashLAN | فلاش لان
+# FlashLAN
 Instant Offline LAN. Zero Setup. / شبكة محلية فورية… بدون إنترنت أو إعدادات.
 
 Build: `dotnet test tests` then `dotnet publish src -c Release -r win-x64 --self-contained -p:PublishSingleFile=true`

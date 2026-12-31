@@ -21,10 +21,11 @@ public static class Net {
   public static async Task Firewall(string fgfs) {
     await RemoveRules();
     await Run("netsh", "advfirewall firewall add rule name=FlashLAN_UDP dir=in action=allow protocol=UDP localport=5000,5001,47755 profile=private,public remoteip=localsubnet");
+    await Run("netsh", "advfirewall firewall add rule name=FlashLAN_TCP dir=in action=allow protocol=TCP localport=47756 profile=private,public remoteip=localsubnet");
     if (fgfs != null) await Run("netsh", $"advfirewall firewall add rule name=FlashLAN_FGFS dir=in action=allow program=\"{fgfs}\" profile=private,public remoteip=localsubnet");
   }
   public static async Task RemoveRules() {
-    foreach (var r in new[] { "FlashLAN_UDP", "FlashLAN_FGFS" }) await Run("netsh", $"advfirewall firewall delete rule name={r}");
+    foreach (var r in new[] { "FlashLAN_UDP", "FlashLAN_TCP", "FlashLAN_FGFS" }) await Run("netsh", $"advfirewall firewall delete rule name={r}");
   }
 }
 public sealed class Discovery : IDisposable {
