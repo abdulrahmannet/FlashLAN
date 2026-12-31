@@ -1,0 +1,14 @@
+<Window x:Class="FlashLAN.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="FlashLAN" Width="480" Height="720" Background="#F6F1E9" Foreground="#2D221B" FontSize="16">
+<DockPanel Margin="16">
+ <DockPanel DockPanel.Dock="Top"><Button x:Name="Lang" DockPanel.Dock="Right" Content="عربي / EN" Click="Lang_Click"/><TextBlock x:Name="Title1" FontSize="24" FontWeight="Bold"/></DockPanel>
+ <Border DockPanel.Dock="Top" Background="#FBF8F3" BorderBrush="#D6C5AE" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,12"><StackPanel><TextBlock x:Name="Status" FontSize="24" Foreground="#5A3E2B" TextWrapping="Wrap"/><TextBlock x:Name="Info" Foreground="#786858" TextWrapping="Wrap"/></StackPanel></Border>
+ <StackPanel DockPanel.Dock="Top">
+  <Button x:Name="Play" Click="Play_Click" FontSize="20"/><Button x:Name="Internet" Click="Internet_Click" FontSize="20"/><Button x:Name="Fg" Click="Fg_Click" FontSize="20"/>
+  <TextBlock Text="Callsign" Margin="4,12,4,0"/><TextBox x:Name="Call" Text="SHEHAB1" MaxLength="7" FlowDirection="LeftToRight"/>
+  <RadioButton x:Name="P2P" IsChecked="True" Margin="4"/><RadioButton x:Name="Host" Margin="4"/><RadioButton x:Name="Join" Margin="4"/>
+  <TextBox x:Name="HostIp" FlowDirection="LeftToRight"/>
+  <DockPanel><Button x:Name="Browse" DockPanel.Dock="Right" Content="…" Click="Browse_Click"/><TextBox x:Name="FgPath" FlowDirection="LeftToRight"/></DockPanel>
+  <Button x:Name="Copy" Click="Copy_Click"/><Button x:Name="Clean" Click="Clean_Click" Background="#A68B6B" FontSize="13"/>
+ </StackPanel>
+ <ListBox x:Name="List" Margin="4" Background="#FBF8F3" BorderBrush="#D6C5AE"/>
+</DockPanel></Window>
