@@ -3,6 +3,8 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -11,3 +13,8 @@ jobs:
       - run: dotnet publish src -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
       - uses: actions/upload-artifact@v4
         with: { name: FlashLAN, path: out/FlashLAN.exe }
+      - name: Publish release
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v2.1.${{ github.run_number }}" out/FlashLAN.exe --title "FlashLAN v2.1.${{ github.run_number }}" --notes "FlashLAN for Windows x64" --latest

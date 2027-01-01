@@ -1,13 +1,20 @@
+<div dir="rtl">
+
+[![English](https://img.shields.io/badge/Language-English-5A3E2B?style=for-the-badge)](README.en.md)
+
 # FlashLAN
-Instant Offline LAN. Zero Setup. / شبكة محلية فورية… بدون إنترنت أو إعدادات.
 
-Build: `dotnet test tests` then `dotnet publish src -c Release -r win-x64 --self-contained -p:PublishSingleFile=true`
-البناء: نفس الأمرين أعلاه على ويندوز مع .NET 8 SDK.
+ربط مباشر بين الأجهزة ونقل ملفات فوري… بدون إنترنت أو إعدادات.
 
-- 1 device: takes 192.168.50.1 (set the other device's IP manually). جهاز واحد: يأخذ العنوان .1 وتضبط الآخر يدوياً.
-- 2 devices: choose P2P on both, select the peer. جهازان: اختر P2P على الاثنين.
-- 3+: one hosts, others join with its IP. ثلاثة أو أكثر: واحد يستضيف والبقية ينضمون بعنوانه.
-- Verify: each pilot appears in FlightGear's multiplayer pilot list. التحقق: يظهر كل طيار في قائمة اللاعبين داخل FlightGear.
+[![تثبيت البرنامج](https://img.shields.io/badge/⬇_تحميل_البرنامج-Windows-C9794A?style=for-the-badge)](https://github.com/abdulrahmannet/FlashLAN/releases/latest/download/FlashLAN.exe)
 
-Not yet: secondary tools tab, dark theme, DHCP server, ARP check, COM firewall API, MVVM.
-لم يُنفذ بعد: تبويب الأدوات، الوضع الداكن، خادم DHCP، فحص ARP، واجهة COM للجدار الناري، نمط MVVM.
+## طريقة الاستعمال
+1. وصّل كابل إيثرنت بين الجهازين.
+2. شغّل البرنامج على الجهازين.
+3. اضغط «توصيل فوري (جهاز لجهاز)» على الاثنين.
+4. اسحب الملف أو المجلد إلى البرنامج، ثم اقبله على الجهاز الآخر.
+5. عند الانتهاء اضغط «وضع الإنترنت / DHCP».
+
+لتغيير لغة البرنامج اضغط زر **عربي / EN**. النقل غير مشفّر، فاستخدمه على شبكة تثق فيها.
+
+</div>
